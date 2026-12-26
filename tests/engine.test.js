@@ -1,5 +1,5 @@
-const test = require("node:test"), assert = require("node:assert"), fs = require("node:fs"), path = require("node:path"), Engine = require("../engine.js");
-const { items } = JSON.parse(fs.readFileSync(path.join(__dirname, "../data.js"), "utf8").replace("window.DATA = ", "").replace(/;\s*$/, ""));
+const test = require("node:test"), assert = require("node:assert"), fs = require("node:fs"), path = require("node:path"), Engine = require("../code/engine.js");
+const { items } = JSON.parse(fs.readFileSync(path.join(__dirname, "../code/data.js"), "utf8").replace("window.DATA = ", "").replace(/;\s*$/, ""));
 const rank = (want) => Engine.rank(items, { land: "IT", needs: [], ...want });
 
 test("nothing far over the budget, and only a little over with less points", () => {
